@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -186,7 +187,7 @@ func TestYouTubeUploadCmd_DryRunMakesNoNetworkCall(t *testing.T) {
 	t.Cleanup(func() { newYouTubeService = origNew })
 	newYouTubeService = func(context.Context, string) (*youtube.Service, error) {
 		t.Fatalf("dry-run must not create a YouTube service")
-		return nil, nil
+		return nil, errors.New("unexpected newYouTubeService call")
 	}
 
 	dir := t.TempDir()

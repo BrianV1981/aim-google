@@ -215,7 +215,7 @@ func (c *CalendarTeamCmd) runEvents(ctx context.Context, svc *calendar.Service, 
 
 				summary := ev.Summary
 				// Hide private events
-				if ev.Visibility == "private" || ev.Visibility == "confidential" {
+				if ev.Visibility == visibilityPrivate || ev.Visibility == "confidential" {
 					summary = "(busy)"
 				}
 

@@ -94,7 +94,7 @@ func (c *YouTubeUploadCmd) plan() (*youtubeUploadPlan, error) {
 		privacy = "unlisted"
 	}
 	switch privacy {
-	case "private", "unlisted", "public":
+	case visibilityPrivate, "unlisted", visibilityPublic:
 	default:
 		return nil, fmt.Errorf("--privacy must be private, unlisted or public (got %q)", c.Privacy)
 	}
@@ -107,7 +107,7 @@ func (c *YouTubeUploadCmd) plan() (*youtubeUploadPlan, error) {
 		}
 		publishAt = parsed.UTC().Format(time.RFC3339)
 		// YouTube only honours publishAt on a private video.
-		privacy = "private"
+		privacy = visibilityPrivate
 	}
 
 	category := strings.TrimSpace(c.Category)
@@ -174,7 +174,7 @@ func (c *YouTubeUploadCmd) description() (string, error) {
 		if path == "" {
 			return "", fmt.Errorf("--description @path is empty")
 		}
-		data, err := os.ReadFile(path)
+		data, err := os.ReadFile(path) //nolint:gosec // user-provided path
 		if err != nil {
 			return "", fmt.Errorf("read description file: %w", err)
 		}

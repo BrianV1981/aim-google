@@ -9,6 +9,7 @@ import (
 const (
 	transparencyOpaque      = "opaque"
 	transparencyTransparent = "transparent"
+	visibilityPrivate       = "private"
 	visibilityPublic        = "public"
 	sendUpdatesNone         = "none"
 )
