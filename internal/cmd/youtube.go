@@ -17,6 +17,7 @@ type YouTubeCmd struct {
 	Stats  YouTubeStatsCmd  `cmd:"" name:"stats" help:"Get channel stats"`
 	Videos YouTubeVideosCmd `cmd:"" name:"videos" aliases:"search" help:"Search or list channel videos"`
 	Update YouTubeUpdateCmd `cmd:"" name:"update" help:"Update video title, description, or tags"`
+	Upload YouTubeUploadCmd `cmd:"" name:"upload" help:"Upload a local video file with metadata"`
 }
 
 type YouTubeStatsCmd struct {
